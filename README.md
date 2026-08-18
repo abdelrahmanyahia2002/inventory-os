@@ -9,6 +9,24 @@ This session picked up an existing backend scaffold (schema, auth, products,
 movements, analytics) and built out the entire React frontend, plus a handful
 of small backend endpoints the frontend needed that hadn't been written yet.
 
+## Live demo
+
+**[inventory-os-six.vercel.app](https://inventory-os-six.vercel.app)**
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@inventoryapp.test` | `Admin123!` |
+| Warehouse staff | `staff@inventoryapp.test` | `Staff123!` |
+| Viewer | `viewer@inventoryapp.test` | `Viewer123!` |
+
+Sign in as **Admin** to see everything; **Viewer** demonstrates the read-only
+role. The login screen has one-click buttons for each.
+
+> **The first load can take up to a minute.** The API runs on Render's free
+> tier, which sleeps after 15 minutes of inactivity and takes ~30-60 seconds
+> to wake. It's slow once, then normal. Hosted on Vercel (frontend), Render
+> (API) and Aiven (MySQL) — see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Screenshots
 
 | | |
@@ -344,11 +362,16 @@ and what to check if the live version doesn't come up.
 
 ## What's next
 
-Carried over from the original brief, still not built:
+Everything in the original brief is built and deployed. Natural next steps
+if this were a real product rather than a portfolio piece:
 
-- Actually running through DEPLOYMENT.md to get a live public URL (the
-  configs are ready — this is the account-creation-and-clicking part only
-  you can do)
+- Stock take sessions (count a whole warehouse in one pass, review the
+  variances together, then post them as a batch — today Scan to Count posts
+  each adjustment immediately)
+- Supplier lead times feeding the reorder point, so alerts fire early enough
+  to actually restock in time
+- CSV import/export for the product catalogue and stock levels, which is
+  usually the first thing asked for when migrating off spreadsheets
 
 ## Testing
 
