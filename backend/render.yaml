@@ -1,0 +1,46 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# Optional convenience: click "New > Blueprint" on Render and point it at
+# this repo to provision the web service automatically. Manually creating
+# the service through the Render dashboard (per DEPLOYMENT.md) works
+# exactly as well and is what the walkthrough uses — this file just saves
+# re-typing the same settings.
+#
+# Secrets (sync: false) are never stored in this file — you'll be prompted
+# to enter them in the Render dashboard the first time the blueprint runs.
+services:
+  - type: web
+    name: inventory-os-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: 'true'
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false

@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — see dataviz skill palette.md for the source values.
+ * Light mode only for this build; token names are semantic so a dark
+ * variant could be layered in later without touching component code.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* App chrome */
+  --color-page: #f9f9f7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fcfcfb;
+  --color-sidebar: #1a1a19;
+  --color-sidebar-ink: #ffffff;
+  --color-sidebar-ink-muted: #a8a7a0;
+  --color-sidebar-active: #2a2a28;
+
+  --color-ink: #0b0b0b;
+  --color-ink-secondary: #52514e;
+  --color-ink-muted: #898781;
+  --color-hairline: #e1e0d9;
+  --color-border: #dedcd4;
+
+  /* Brand / accent (= categorical slot 1 / sequential base hue) */
+  --color-accent: #2a78d6;
+  --color-accent-ink: #ffffff;
+  --color-accent-hover: #1c5cab;
+  --color-accent-soft: #eaf2fc;
+
+  /* Categorical (fixed order — never reassign per-chart) */
+  --color-cat-1: #2a78d6; /* blue */
+  --color-cat-2: #eb6834; /* orange */
+  --color-cat-3: #1baf7a; /* aqua */
+  --color-cat-4: #eda100; /* yellow */
+  --color-cat-5: #e87ba4; /* magenta */
+  --color-cat-6: #008300; /* green */
+  --color-cat-7: #4a3aa7; /* violet */
+  --color-cat-8: #e34948; /* red */
+
+  /* Status (fixed, reserved meaning — always icon + label; the documented
+     hexes, unmodified — warning/serious read sub-3:1 on a light surface by
+     design, mitigated by pairing every status color with an icon + text
+     label, never color alone). */
+  --color-good: #0ca30c;
+  --color-good-soft: #e7f6e7;
+  --color-warning: #fab219;
+  --color-warning-soft: #fdf3de;
+  --color-serious: #ec835a;
+  --color-serious-soft: #fbeae1;
+  --color-critical: #d03b3b;
+  --color-critical-soft: #fbe6e6;
+  --color-neutral-soft: #f0efec; /* diverging neutral midpoint — reused for "dismissed/inactive" */
+
+  /* Sequential — one hue, light -> dark (magnitude / ordinal tiers) */
+  --color-seq-100: #cde2fb;
+  --color-seq-200: #9ec5f4;
+  --color-seq-250: #86b6ef;
+  --color-seq-300: #6da7ec;
+  --color-seq-350: #5598e7;
+  --color-seq-400: #3987e5;
+  --color-seq-450: #2a78d6;
+  --color-seq-500: #256abf;
+  --color-seq-550: #1c5cab;
+  --color-seq-600: #184f95;
+  --color-seq-650: #104281;
+  --color-seq-700: #0d366b;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Large standalone numbers (hero figures, stat tiles) keep proportional
+   figures; only opt into tabular-nums for columns that must align. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+/* "Print just this div" — used by the QR label sheet (Scan to Count page).
+   visibility (not display) keeps layout intact, then the target element is
+   pulled out to the top of the page as the only visible thing. Self-
+   contained here so no layout component needs print-specific classes. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #label-print-area,
+  #label-print-area * {
+    visibility: visible;
+  }
+  #label-print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

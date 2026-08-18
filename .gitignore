@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+dist-ssr/
+build/
+
+# Playwright scratch output from e2e-*.js runs — NOT the curated
+# docs/screenshots/ used by the README, which stays tracked.
+/screenshots/
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.swp
+
+# Misc archives from ad-hoc delivery zips
+*.zip
+
+# The original project brief — useful to keep locally, but not something
+# a public portfolio repo should show.
+handoff-prompt.md

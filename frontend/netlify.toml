@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback — without this, refreshing on a client-side route like
+# /products 404s, since there's no real /products file to serve.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
