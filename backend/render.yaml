@@ -31,7 +31,7 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: DB_NAME
-        sync: false
+        value: defaultdb
       - key: DB_SSL
         value: 'true'
       - key: SMTP_HOST

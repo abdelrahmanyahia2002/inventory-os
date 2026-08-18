@@ -35,7 +35,8 @@ inventory-app/
 │   │   └── 002_add_adjustment_movement_type.sql  # NEW — for DBs created before Scan to Count shipped
 │   ├── seed.js                          # NEW — realistic demo data generator
 │   ├── scripts/
-│   │   └── send-digest.js               # NEW — cron-friendly digest sender
+│   │   ├── send-digest.js               # NEW — cron-friendly digest sender
+│   │   └── setup-remote-db.js           # NEW — load schema into a hosted DB, no mysql CLI needed
 │   ├── render.yaml                      # NEW — Render Blueprint (see DEPLOYMENT.md)
 │   ├── package.json
 │   ├── .env.example

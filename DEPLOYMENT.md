@@ -36,26 +36,54 @@ git push -u origin main
 
 1. Sign up at [aiven.io](https://aiven.io) (no card required for the free
    plan).
-2. **Create service** → choose **MySQL** → select the **Free** plan → pick
-   any region → name it (e.g. `inventory-os-db`) → **Create service**.
-3. Wait for the status to go from "Rebuilding" to "Running" (a minute or
+2. **Create service** → **MySQL**.
+
+   > Aiven's service catalogue lists Kafka, OpenSearch, Valkey, ClickHouse
+   > and others on the same page, several of which also have free plans.
+   > Only **MySQL** works here — the app stores relational tables. Check the
+   > badge under the service name after it's created: it should read
+   > *MySQL*, and the left sidebar should show **Databases**, not *Topics*.
+
+3. Select the **Free** plan, pick the region closest to you (it can't be
+   changed later), name it (e.g. `inventory-os-db`), then **Create service**.
+4. Wait for the status to go from "Rebuilding" to "Running" (a minute or
    two). Open the service and copy the connection details from the
-   **Overview** tab: **Host**, **Port**, **User**, **Password**,
-   **Default database name** (usually `defaultdb`).
-4. From your own machine, load the schema and seed data against it:
+   **Overview** tab: **Host**, **Port**, **User** (`avnadmin`),
+   **Password**, and the **Database name** (`defaultdb`).
+5. Put those into `backend/.env` on your own machine:
+   ```
+   DB_HOST=<Host>
+   DB_PORT=<Port>
+   DB_USER=avnadmin
+   DB_PASSWORD=<Password>
+   DB_NAME=inventory_app
+   DB_SSL=true
+   JWT_SECRET=<any long random string>
+   ```
+   `DB_SSL=true` is required — Aiven refuses unencrypted connections.
+6. Create the tables and load the demo data:
    ```bash
    cd backend
-   mysql --host=<Host> --port=<Port> --user=<User> -p --ssl-mode=REQUIRED < schema.sql
+   npm install
+   node scripts/setup-remote-db.js
+   npm run seed
    ```
-   (schema.sql runs `CREATE DATABASE inventory_app`, so use that as
-   `DB_NAME` below rather than Aiven's `defaultdb`.) Then point `.env` at
-   the same connection details temporarily and run `npm run seed`, or reuse
-   the same `mysql ... inventory_app < ...` pattern with a quick Node
-   script — either way, `npm run seed` from your machine with `.env`
-   pointed at Aiven is simplest.
-5. Aiven's free plan **powers off after a period of inactivity** (with an
-   email warning first) — if the app suddenly can't reach the DB after it's
-   been idle a long time, log into Aiven and resume the service.
+   `setup-remote-db.js` does what piping `schema.sql` through the `mysql`
+   command-line client would do, but using the MySQL driver already in
+   `node_modules` — so there's no client to install. It creates the
+   `inventory_app` database if your user is allowed to (on Aiven, `avnadmin`
+   is), and otherwise falls back to the database you already have, telling
+   you which name to use. Re-running it is safe; add `--fresh` to drop the
+   tables and start over.
+
+   `npm run seed` **wipes every table** before loading demo data — fine for
+   a fresh deployment, but don't point it at anything you care about.
+7. Two things about the free plan worth knowing up front:
+   - It is **1 GB storage, 1 GB RAM, 76 connections**, one free MySQL per
+     organisation. Comfortably enough for this app.
+   - It **powers off after a period of inactivity** (with a warning email
+     first). If the live demo stops working weeks later, this is usually
+     why — log into Aiven and resume the service.
 
 ## 2. Backend — Render
 
@@ -73,12 +101,23 @@ git push -u origin main
    ```
    DB_HOST=<Aiven host>
    DB_PORT=<Aiven port>
-   DB_USER=<Aiven user>
+   DB_USER=avnadmin
    DB_PASSWORD=<Aiven password>
-   DB_NAME=inventory_app
+   DB_NAME=defaultdb
    DB_SSL=true
-   JWT_SECRET=<any long random string>
+   JWT_SECRET=<a long random string>
+   NODE_VERSION=20.11.0
    ```
+   Generate the JWT secret rather than inventing one:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+   ```
+   `NODE_VERSION` matters because `bcrypt` is a native module — pinning
+   Node 20 means npm installs a prebuilt binary instead of compiling from
+   source on whatever version Render defaults to.
+
+   Do **not** set `PORT`. Render assigns one and the server already reads
+   it from the environment; overriding it makes the health check fail.
    (Optional — see README > Email notifications: `SMTP_HOST`, `SMTP_PORT`,
    `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`. Skip these and the digest feature
    automatically falls back to a disposable Ethereal test inbox.)

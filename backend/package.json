@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node seed.js",
-    "send-digest": "node scripts/send-digest.js"
+    "send-digest": "node scripts/send-digest.js",
+    "setup-remote-db": "node scripts/setup-remote-db.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
